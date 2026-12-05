@@ -1,11 +1,13 @@
 // ==UserScript==
 // @name         千川数据解析助手 v3.15.4 (消耗口径优先级版)
 // @namespace    http://tampermonkey.net/
-// @version      3.15.4-roi2-cost-priority
+// @version      3.15.5
 // @description  三店统一进入乘方 + ROI2 消耗优先 + 店铺日期范围文件名 + 可靠收尾
 // @author       You
 // @match        *://*.jinritemai.com/*
 // @require      https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js
+// @updateURL    https://raw.githubusercontent.com/xiaomingxinggit/QianChuanTools/master/main.js
+// @downloadURL  https://raw.githubusercontent.com/xiaomingxinggit/QianChuanTools/master/main.js
 // @grant        GM_addStyle
 // @grant        GM_setValue
 // @grant        GM_getValue
@@ -134,6 +136,8 @@
     }
 
     // ===================== 更新日志 =====================
+    // v3.15.5
+    // - 由 Tampermonkey 从 GitHub 检查并下载脚本更新
     // v3.15.4
     // - 消耗读取优先级调整为 stat_cost_for_roi2 最高
     // v3.15.3
@@ -2469,7 +2473,7 @@
         panel.id = 'tm-main-panel';
         panel.innerHTML = `
             <div class="tm-header" id="tm-panel-header">
-                <span>⚙️ 千川数据解析助手 v3.15.4</span>
+                <span>⚙️ 千川数据解析助手 v3.15.5</span>
                 <div class="tm-header-actions">
                     <button class="tm-icon-btn" id="tm-panel-minimize" title="最小化/展开">_</button>
                     <button class="tm-icon-btn" id="tm-panel-close" title="关闭">×</button>
@@ -2623,7 +2627,7 @@
             exportBatchExcel(s, e);
         });
 
-        log('success', `✅ v3.15.4 初始化完成 | 默认日期范围 ${defaultDateRange.start} ~ ${defaultDateRange.end}`);
+        log('success', `✅ v3.15.5 初始化完成 | 默认日期范围 ${defaultDateRange.start} ~ ${defaultDateRange.end}`);
         setTimeout(continueAutomationIfNeeded, 800);
         if (getWorkspaceJobId()) {
             setTimeout(continueWorkspaceHomeIfNeeded, 1000);

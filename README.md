@@ -2,7 +2,7 @@
 
 `QianChuanTools` 是运行在抖店和巨量千川页面上的 Tampermonkey 用户脚本。它通过复用页面已经发出的统计请求，批量获取指定日期范围内的小时级投放数据，并支持三个店铺依次切换、自动进入投放详情、向外部 HTML 总控回传结果以及生成 Excel。
 
-当前脚本版本：`v3.15.0-task-recovery`
+当前脚本版本：`v3.15.5`
 
 核心文件：[main.js](./main.js)
 
@@ -76,9 +76,11 @@ https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js
 3. 将 [main.js](./main.js) 的完整内容粘贴到编辑器。
 4. 保存并确保脚本已启用。
 5. 打开或刷新抖店首页。
-6. 页面右侧出现“千川数据解析助手 v3.14.1”面板即表示加载成功。
+6. 页面右侧出现“千川数据解析助手 v3.15.5”面板即表示加载成功。
 
-更新脚本时应完整覆盖旧内容，避免旧函数和新函数同时存在。更新完成后刷新所有抖店和千川标签。
+已安装旧版时，在 Tampermonkey 管理面板打开原脚本，将内容完整替换为 GitHub 上的最新版并保存。首次保存后，在该脚本的设置中确认已启用更新检查。[GitHub 上的脚本原文件](https://raw.githubusercontent.com/xiaomingxinggit/QianChuanTools/master/main.js)
+
+Tampermonkey 会按更新设置检查 GitHub 上的 `@version`，并下载版本号更高的脚本。更新完成后刷新抖店和千川标签。
 
 ## 5. 使用方式
 
@@ -780,7 +782,7 @@ compareTrend
 
 修改 `main.js` 后至少完成以下检查：
 
-1. 更新 userscript 的 `@name`、`@version` 和 `@description`。
+1. 递增 `@version`，按需更新 `@description`，并保持 `@name` 和 `@namespace` 稳定。
 2. 更新面板标题和初始化日志中的版本号。
 3. 在更新日志区记录行为变化。
 4. 在原始抖店首页确认只出现一个面板。
@@ -792,6 +794,8 @@ compareTrend
 10. 核对 Excel 行数、排序和退款率列。
 11. 测试总控断开后重连。
 12. 测试三店结果确认后只关闭本轮创建的标签。
+
+发布时将验证过的版本推送到 `master` 分支，Tampermonkey 从该分支读取脚本。
 
 ## 22. 版本说明
 
